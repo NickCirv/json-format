@@ -1,0 +1,28 @@
+{
+  "name": "json-format",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Format, minify, validate, colorize, and transform JSON — the swiss-army knife for JSON on the CLI",
+  "bin": {
+    "json-format": "./index.js",
+    "jf": "./index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "developer-tools",
+    "cli",
+    "nodejs",
+    "zero-dependencies",
+    "json",
+    "format",
+    "validate",
+    "transform"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NickCirv/json-format.git"
+  }
+}
