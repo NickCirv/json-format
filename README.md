@@ -1,3 +1,5 @@
+![Banner](banner.svg)
+
 # json-format
 
 > Format, minify, validate, colorize, and transform JSON — the swiss-army knife for JSON on the CLI
