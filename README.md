@@ -1,126 +1,58 @@
-![Banner](banner.svg)
+<div align="center">
 
 # json-format
 
-> Format, minify, validate, colorize, and transform JSON — the swiss-army knife for JSON on the CLI
+**Pretty-print, minify, validate, diff, and transform JSON — all from the terminal, zero dependencies**
 
-**Zero dependencies. Pure Node.js. Works with stdin.**
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?labelColor=0B0A09)](LICENSE)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-0-brightgreen?labelColor=0B0A09)](package.json)
+[![Node](https://img.shields.io/badge/node-%3E%3D18-informational?labelColor=0B0A09)](package.json)
 
-```bash
-echo '{"name":"Nick","score":100}' | json-format
-cat data.json | json-format --to yaml
-json-format big.json --get ".users[0].name"
-```
-
----
+</div>
 
 ## Install
 
 ```bash
-npm install -g json-format
-# or run directly
-npx json-format data.json
+npx github:NickCirv/json-format --help
 ```
 
-Or clone and link:
+Or link globally:
 
 ```bash
 git clone https://github.com/NickCirv/json-format.git
-cd json-format
-npm link
+cd json-format && npm link
 ```
 
 ## Usage
 
+```bash
+json-format data.json                      # pretty-print with syntax highlighting
+echo '{"a":1}' | json-format --minify      # minify via stdin
+json-format data.json --to yaml            # convert to YAML (no deps)
+json-format data.json --get ".users[0]"    # extract nested value
+json-format v1.json --diff v2.json         # structural diff
 ```
-json-format [options] [file]
-cat data.json | json-format [options]
-```
-
-## Features
 
 | Flag | Description |
 |------|-------------|
 | *(no flag)* | Pretty-print with syntax highlighting |
 | `--indent <n>` | Custom indentation (default: 2) |
 | `--tab` | Use tabs instead of spaces |
-| `--minify` | Minify to single line |
-| `--validate` | Validate JSON, show line/column of error |
-| `--sort` | Sort all object keys alphabetically (recursive) |
+| `--minify` | Minify to a single line |
+| `--validate` | Validate JSON and report line/column of error |
+| `--sort` | Sort all object keys recursively |
 | `--get <path>` | Extract value at dot-path (e.g. `.users[0].name`) |
 | `--set <path> <val>` | Set value at dot-path |
 | `--delete <path>` | Remove key at dot-path |
 | `--keys` | List top-level keys |
-| `--stats` | Statistics: key count, depth, array lengths, types |
+| `--stats` | Key count, max depth, array sizes, type breakdown |
 | `--diff <a> <b>` | Structural diff between two JSON files |
-| `--to yaml` | Convert JSON to YAML (no external deps) |
-| `--output <file>` | Write result to file instead of stdout |
-| `--help` | Show help |
+| `--to yaml` | Convert to YAML (hand-rolled, no external deps) |
+| `--output <file>` | Write result to file (strips ANSI codes) |
 
-## Examples
+## What it does
 
-```bash
-# Pretty-print with colors
-json-format data.json
+Reads JSON from a file or stdin and applies the requested transformation. Syntax highlighting uses ANSI colours (keys cyan, strings green, numbers yellow, booleans magenta, null red). The `--diff` flag outputs a `+`/`-`/`~` patch showing added, removed, and changed values. The hand-rolled YAML serialiser covers all JSON types with no external dependencies.
 
-# Custom indent
-json-format data.json --indent 4
-
-# Tabs
-json-format data.json --tab
-
-# Minify
-echo '{ "a": 1, "b": 2 }' | json-format --minify
-
-# Validate
-json-format bad.json --validate
-# → Invalid JSON at line 3, column 5: Unexpected token ...
-
-# Sort keys (recursive)
-json-format data.json --sort
-
-# Extract nested value
-json-format data.json --get ".users[0].email"
-
-# Set a value
-json-format data.json --set ".config.debug" true
-
-# Delete a key
-json-format data.json --delete ".config.legacy"
-
-# List top-level keys
-json-format data.json --keys
-
-# Statistics
-json-format large.json --stats
-# Total keys:    147
-# Max depth:     5
-# Strings:       89
-# Arrays:        12
-# Array sizes:   max=50 avg=8.3
-
-# Diff two JSON files
-json-format v1.json --diff v2.json
-# + .users[2]: {"name":"Alice"}
-# ~ .config.debug: false → true
-# - .deprecated: null
-
-# Convert to YAML
-json-format data.json --to yaml
-
-# Write output to file (no ANSI codes)
-json-format data.json --output pretty.json
-```
-
-## Syntax Highlighting
-
-Keys: **cyan** | Strings: **green** | Numbers: **yellow** | Booleans: **magenta** | Null: **red**
-
-## Requirements
-
-- Node.js 18+
-- Zero npm dependencies — only built-in modules (`fs`, `path`, `readline`, `process`)
-
-## License
-
-MIT
+---
+<sub>Zero dependencies · Node 18+ · MIT · by <a href="https://github.com/NickCirv">NickCirv</a></sub>
